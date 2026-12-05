@@ -82,3 +82,7 @@ a { color: var(--brand); }
   .kop-in, .filter-in, .inhoud, .voet-in, .melden { padding-left: 16px; padding-right: 16px; }
   .melden-knop { white-space: normal; }
 }
+
+/* Linux-link in de voet: bewust klein en grijs, de meeste gebruikers hebben Windows */
+.voet .anders { font-size: 12px; color: #98a2b3; margin-left: 4px; }
+.voet .anders a { color: #98a2b3; }
