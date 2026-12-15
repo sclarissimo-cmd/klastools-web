@@ -9,7 +9,7 @@ var RUBRIEKEN = [
   { id: 'klas', naam: 'Klasmanagement', uitleg: 'Tijd, beurten en rust in de klas.' },
   { id: 'samen', naam: 'Leerlingen doen mee', uitleg: 'Iedereen antwoordt, met een eigen toestel of door handen te tellen.' },
   { id: 'getallen', naam: 'Rekenen – getallen', uitleg: 'Getallen en breuken zichtbaar maken.' },
-  { id: 'meten', naam: 'Rekenen – meten en tijd', uitleg: 'Klok, geld en maten.' },
+  { id: 'meten', naam: 'Rekenen – meten en tijd', uitleg: 'Klok, geld, gewicht en maten.' },
   { id: 'meetkunde', naam: 'Rekenen – meetkunde', uitleg: 'Vormen, ruimtefiguren en plaatsbegrip.' },
   { id: 'taal', naam: 'Taal', uitleg: 'Woorden, letters en zinnen.' },
   { id: 'wero', naam: 'Wereldoriëntatie', uitleg: 'Kaarten en de wereld rondom.' }
@@ -44,6 +44,8 @@ var TOOLS = [
     tekst: 'Wijzerklok en digitale klok samen, met de Vlaamse bewoording: “kwart over drie”.' },
   { map: 'geld', naam: 'Geld', rubriek: 'meten', jaren: [1, 6],
     tekst: 'Geldbordje met euromunten en -biljetten: leggen en tellen, een bedrag leggen met zo weinig mogelijk stukken, wisselgeld teruggeven.' },
+  { map: 'weegschaal', naam: 'Weegschaal', rubriek: 'meten', jaren: [0, 6],
+    tekst: 'Balans en keukenweegschaal. Gewichten van 1 g tot 100 kg en voorwerpen vergelijken en wegen, in g, kg of kg en g.' },
   { map: 'vormen', naam: 'Vormen', rubriek: 'meetkunde', jaren: [0, 6],
     tekst: 'Vlakke figuren en ruimtefiguren met hun naam. Kies welke er staan en oefen: een woord flitst, tik de juiste figuur aan.' },
   { map: 'plaatsbegrip', naam: 'Plaatsbegrip', rubriek: 'meetkunde', jaren: [0, 2],

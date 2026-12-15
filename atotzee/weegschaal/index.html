@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weegschaal</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../web.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><img src="icon.svg" alt=""> Weegschaal</div>
+    <img class="variant-logo" src="variant-logo.png" alt="">
+    <span class="grow"></span>
+    <button class="btn small" id="btnKiezen" title="Kies welke gewichten en voorwerpen in de bak liggen">Kiezen…</button>
+    <button class="btn small toggle" id="btnToonVw" title="Het gewicht van de voorwerpen tonen of verbergen">Gewicht voorwerpen</button>
+    <button class="btn small" id="btnMysterie" title="De geheime doos krijgt een ander gewicht">Nieuwe ?-doos</button>
+    <button class="btn small" id="btnLeeg" title="Alles van de weegschaal halen">Leegmaken</button>
+    <button class="icon-btn" id="btnTip" title="Didactische tip" aria-label="Didactische tip">?</button>
+  </header>
+
+  <main id="stage">
+    <div class="stage-in" id="stageIn">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet"><g id="laagSchaal"></g><g id="laagBak"></g></svg>
+    </div>
+  </main>
+
+  <footer class="controls">
+    <div class="seg" id="modusSeg">
+      <button data-modus="balans" title="Twee schalen: wat is zwaarder?">Balans</button>
+      <button data-modus="weeg" title="Eén schaal met wijzer: aflezen hoe zwaar">Keukenweegschaal</button>
+    </div>
+    <span class="grow"></span>
+    <span class="show-label">Eenheid</span>
+    <div class="seg" id="eenheidSeg">
+      <button data-eenheid="g" title="Alles in gram">g</button>
+      <button data-eenheid="kg" title="Alles in kilogram, bv. 1,25 kg">kg</button>
+      <button data-eenheid="kgg" title="Kilogram en gram, bv. 1 kg 250 g">kg en g</button>
+    </div>
+    <button class="btn toggle" id="btnTotaal" title="Het gewicht op elke schaal tonen">Totaal</button>
+    <button class="btn toggle" id="btnTeken" title="Het teken &lt;, &gt; of = tussen de schalen">&lt; &gt; =</button>
+    <button class="btn toggle" id="btnDigitaal" title="Het digitale scherm van de keukenweegschaal">Digitaal</button>
+  </footer>
+
+  <div id="overlayKiezen" class="overlay hidden">
+    <div class="dialog wide">
+      <h2>Wat ligt er in de bak?</h2>
+      <div id="keuzelijst" class="keuzelijst"></div>
+      <div class="dialog-actions"><button class="btn primary" id="btnKiezenKlaar">Klaar</button></div>
+    </div>
+  </div>
+
+  <div id="overlayTip" class="overlay hidden">
+    <div class="dialog">
+      <h2>Tip: wegen</h2>
+      <p>Begin met <b>vergelijken</b> op de <b>balans</b>: een pluim en een steen, een leeg, half vol en vol glas.
+        Laat eerst voorspellen ("Wat is zwaarder?") en kijk dan. De schaal die zakt is het zwaarst; hangt de balk recht,
+        dan zijn beide even zwaar. Het teken &lt; &gt; = toont het ook.</p>
+      <p>Daarna <b>wegen met gewichten</b>: leg een voorwerp op de ene schaal en gewichten op de andere tot de balk recht
+        hangt. De <b>geheime doos</b> (?) heeft telkens een ander gewicht dat je met de gekozen gewichten kan leggen.
+        Met <b>Gewicht voorwerpen</b> toon je achteraf hoe zwaar alles is.</p>
+      <p>De <b>keukenweegschaal</b> oefent het aflezen van de wijzer; het digitale scherm kan je verbergen.
+        Met <b>g</b>, <b>kg</b> of <b>kg en g</b> oefen je herleiden: 1 250 g = 1,25 kg = 1 kg 250 g.</p>
+      <p class="hint">Tik op iets in de bak: het komt op de gekozen schaal (tik op een schaal om ze te kiezen). Of sleep het
+        naar een schaal. Tik op iets op de schaal om het weg te nemen, of sleep het terug naar de bak.</p>
+      <div class="dialog-actions"><button class="btn primary" id="btnTipClose">Sluiten</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="lib/tik.js"></script>
+<script src="app.js"></script>
+<script src="../web.js"></script>
+</body>
+</html>
