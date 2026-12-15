@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tafelkaart</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../web.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><img src="icon.svg" alt=""> Tafelkaart</div>
+    <img class="variant-logo" src="variant-logo.png" alt="">
+    <span class="grow"></span>
+    <span class="show-label">Tik op een kop:</span>
+    <div class="seg" id="modusSeg">
+      <button data-modus="tonen" title="Een tik op een kop verbergt of toont de hele rij of kolom">verbergen / tonen</button>
+      <button data-modus="kader" title="Een tik op een kop zet een kader rond die tafel">kader</button>
+    </div>
+    <button class="btn small toggle" id="btnKleur" title="Kleurbanden aan of uit">Kleur</button>
+    <button class="icon-btn" id="btnTip" title="Didactische tip" aria-label="Didactische tip">?</button>
+  </header>
+
+  <main id="stage">
+    <div class="stage-in" id="stageIn">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 714" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </main>
+
+  <footer class="controls">
+    <button class="btn" id="btnToon" title="Alle producten tonen">Alles tonen</button>
+    <button class="btn" id="btnVerberg" title="Alle producten verbergen">Alles verbergen</button>
+    <span class="grow"></span>
+    <button class="btn toggle" id="btnLijst" title="De tafels met een kader uitgeschreven onder de kaart">Tafels uitgeschreven</button>
+    <button class="btn" id="btnKadersWeg" title="Alle kaders weghalen">Kaders weg</button>
+  </footer>
+
+  <div id="overlayTip" class="overlay hidden">
+    <div class="dialog">
+      <h2>Tip: de tafelkaart</h2>
+      <p>Tik op een <b>kop</b> (de gekleurde getallen bovenaan of links) om die hele rij of kolom te verbergen of te
+        tonen: staat er nog iets verborgen, dan wordt de hele rij of kolom in één keer zichtbaar. Tik op een <b>vakje</b>
+        om alleen dat product te verbergen of te tonen.</p>
+      <p>Kies bovenaan <b>kader</b> en tik op een kop: er komt een kader rond die tafel, horizontaal (rij) of verticaal
+        (kolom). Zo zie je dat de tafel van 3 in de rij én in de kolom van 3 staat: 3 × 4 = 4 × 3.
+        Onder de kaart staan de tafels met een kader uitgeschreven (knop "Tafels uitgeschreven"); een verborgen product
+        staat daar als "…".</p>
+      <p>Oefenen: verberg alles en laat de klas raden voor je een vakje toont. De witte vakjes op de diagonaal zijn de
+        kwadraten (4 × 4 = 16).</p>
+      <div class="dialog-actions"><button class="btn primary" id="btnTipClose">Sluiten</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="lib/tik.js"></script>
+<script src="app.js"></script>
+<script src="../web.js"></script>
+</body>
+</html>
