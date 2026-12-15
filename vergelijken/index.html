@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vergelijken</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../web.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><img src="icon.svg" alt=""> Vergelijken</div>
+    <span class="grow"></span>
+    <div class="seg" id="totSeg">
+      <button data-tot="10">tot 10</button>
+      <button data-tot="20">tot 20</button>
+      <button data-tot="100">tot 100</button>
+    </div>
+    <button class="btn small toggle" id="tGetal" title="Getallen gebruiken">Getallen</button>
+    <button class="btn small toggle" id="tBeeld" title="Getalbeelden gebruiken">Getalbeelden</button>
+    <button class="btn small toggle" id="tVoorwerp" title="Voorwerpen gebruiken (tot 20)">Voorwerpen</button>
+    <div class="seg" id="weergaveSeg">
+      <button data-weergave="teken" title="Het teken &lt; &gt; =">&lt; &gt;</button>
+      <button data-weergave="vis" title="Een vis die naar het grootste hapt">vis</button>
+    </div>
+    <button class="icon-btn" id="btnTip" title="Didactische tip" aria-label="Didactische tip">?</button>
+  </header>
+
+  <main id="stage">
+    <div class="stage-in" id="stageIn">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </main>
+
+  <footer class="controls">
+    <span id="aanpassen">
+      <button class="btn pm" id="lMin" aria-label="Links kleiner">&minus;</button><button class="btn pm" id="lPlus" aria-label="Links groter">+</button>
+      <button class="btn" id="lSoort" title="Links: getal, getalbeeld of voorwerpen">links anders</button>
+      <span class="sep"></span>
+      <button class="btn" id="rSoort" title="Rechts: getal, getalbeeld of voorwerpen">rechts anders</button>
+      <button class="btn pm" id="rMin" aria-label="Rechts kleiner">&minus;</button><button class="btn pm" id="rPlus" aria-label="Rechts groter">+</button>
+    </span>
+    <span id="oefenbalk" class="hidden"><span class="score" id="score">0 juist</span></span>
+    <span class="grow"></span>
+    <button class="btn" id="btnOplossing" title="Het juiste teken tonen">Oplossing</button>
+    <button class="btn" id="btnNieuw" title="Twee nieuwe hoeveelheden">Nieuw</button>
+    <button class="btn primary" id="btnOefenen" title="Sleep het juiste teken: groen = juist, rood = fout">Oefenen</button>
+    <button class="btn hidden" id="btnStop" title="Stoppen met oefenen">Stoppen</button>
+  </footer>
+
+  <div id="overlayTip" class="overlay hidden">
+    <div class="dialog">
+      <h2>Tip: vergelijken</h2>
+      <p>Links en rechts staat een hoeveelheid: als <b>getal</b>, als <b>getalbeeld</b> of als <b>voorwerpen</b>. Zet aan
+        wat mag: staan er meer soorten aan, dan worden ze gemengd (bv. 7 appels tegen het getal 5).</p>
+      <p>Sleep het juiste teken uit de bak naar het vakje in het midden, of tik erop. Met <b>vis</b> zie je een vis
+        die altijd naar het grootste hapt; het teken staat dik in zijn bek. Zo onthouden de kinderen hoe &lt; en &gt;
+        werken.</p>
+      <p><b>Oefenen</b>: elke keer twee nieuwe hoeveelheden. Juist kleurt groen (en het volgende komt vanzelf),
+        fout kleurt rood en je mag opnieuw.</p>
+      <p class="hint">Met − en + pas je links of rechts aan; "links anders" wisselt tussen getal, getalbeeld en voorwerpen.
+        Tik op het vakje om het teken weg te halen. Voorwerpen gaan tot 20; daarboven wordt het een getalbeeld met staven.</p>
+      <div class="dialog-actions"><button class="btn primary" id="btnTipClose">Sluiten</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="lib/tik.js"></script>
+<script src="app.js"></script>
+<script src="../web.js"></script>
+</body>
+</html>
