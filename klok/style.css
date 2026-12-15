@@ -121,6 +121,6 @@ body {
 .words { font-size: 40px; line-height: 1.2; }
 .w1 { font-weight: 700; color: var(--ink); }
 .w2 { font-size: 0.6em; color: var(--muted); margin-top: 0.15em; }
-.w1 .min { color: #d2373c; }
-.w1 .uur { color: #1f5fbf; }
+.w1 .min { color: #1d63c4; }
+.w1 .uur { color: #d2373c; }
 #inH { text-align: right; }

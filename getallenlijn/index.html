@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getallenlijn</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../web.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><img src="icon.svg" alt=""> Getallenlijn</div>
+    <span class="grow"></span>
+    <div class="seg" id="totSeg">
+      <button data-tot="10">tot 10</button>
+      <button data-tot="20">tot 20</button>
+      <button data-tot="100">tot 100</button>
+      <button data-tot="1000">tot 1 000</button>
+      <button data-tot="10000">tot 10 000</button>
+    </div>
+    <button class="btn small toggle" id="btnGetallen" title="De getallen bij de streepjes tonen of verbergen (begin en einde blijven)">Getallen</button>
+    <button class="icon-btn" id="btnTip" title="Didactische tip" aria-label="Didactische tip">?</button>
+  </header>
+
+  <main id="stage">
+    <div class="stage-in" id="stageIn">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </main>
+
+  <footer class="controls">
+    <span class="show-label">Tik op de lijn:</span>
+    <div class="seg" id="modusSeg">
+      <button data-modus="punt" title="Een punt zetten (nog eens tikken haalt het weg)">punt</button>
+      <button data-modus="sprong" title="Tik op het begin en dan op het einde van een sprong">sprong</button>
+    </div>
+    <button class="btn toggle" id="btnWaarde" title="De waarde onder een punt tonen of verbergen">Waarde bij punt</button>
+    <span class="grow"></span>
+    <button class="btn" id="btnTerug" title="Het laatste punt of de laatste sprong weghalen">Terug</button>
+    <button class="btn" id="btnWis" title="Alle punten en sprongen weghalen">Alles wissen</button>
+  </footer>
+
+  <div id="overlayTip" class="overlay hidden">
+    <div class="dialog">
+      <h2>Tip: de getallenlijn</h2>
+      <p>Kies bovenaan hoe ver de lijn gaat: tot 10, 20, 100, 1 000 of 10 000. De streepjes passen zich aan:
+        bij tot 100 bijvoorbeeld een klein streepje per 1, een middelste per 5 en een getal per 10.</p>
+      <p><b>Punt</b>: tik op de lijn. Het punt klikt vast op het dichtste streepje. Zet "Waarde bij punt" uit en laat de
+        klas raden welk getal het is. Nog eens tikken op hetzelfde punt haalt het weg.</p>
+      <p><b>Sprong</b>: tik op het begin en dan op het einde. Er komt een boog met +n of −n. Handig voor de brug over 10:
+        8 + 5 = 8 + 2 + 3 (eerst naar 10 springen, dan verder).</p>
+      <p>Zet <b>Getallen</b> uit voor een lege getallenlijn: enkel het begin en het einde blijven staan.</p>
+      <div class="dialog-actions"><button class="btn primary" id="btnTipClose">Sluiten</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="lib/tik.js"></script>
+<script src="app.js"></script>
+<script src="../web.js"></script>
+</body>
+</html>

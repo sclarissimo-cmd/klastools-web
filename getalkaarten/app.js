@@ -11,8 +11,9 @@
   // plaats 0 = E, 1 = T, 2 = H, 3 = D
   var LETTER = ['E', 'T', 'H', 'D'];
   var NAAM = ['eenheden', 'tientallen', 'honderdtallen', 'duizendtallen'];
-  var KLEUR = ['#ffd43b', '#f25555', '#5fc95f', '#4b8ff0'];
-  var RAND = ['#d9a400', '#c42d2d', '#2f9a3a', '#2463c4'];
+  // E geel, T groen, H blauw, D rood (sinds 0.2, vraag van leerkrachten; 0.1 had T rood, H groen, D blauw)
+  var KLEUR = ['#ffd43b', '#5fc95f', '#4b8ff0', '#f25555'];
+  var RAND = ['#d9a400', '#2f9a3a', '#2463c4', '#c42d2d'];
   var INK = '#18212f';
 
   // ---------- Voorkeuren (OpenBoard bewaart ze per widget in het document) ----------

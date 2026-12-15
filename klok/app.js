@@ -7,7 +7,9 @@
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var INK = '#18212f', MUTED = '#667085';
-  var HOUR_COLOR = '#1f5fbf', MIN_COLOR = '#e5484d';
+  // Sinds 0.7 (vraag van leerkrachten): korte wijzer (uur) rood, lange wijzer (minuten) blauw.
+  // Het blauw is bewust niet de huiskleur #1f5fbf: varianten (bv. Atotzee) vervangen die.
+  var HOUR_COLOR = '#e5484d', MIN_COLOR = '#1d63c4';
   var R = 240; // straal van de wijzerplaat (SVG-eenheden)
 
   // ---------- Voorkeuren (OpenBoard bewaart ze per widget in het document) ----------
@@ -176,7 +178,7 @@
       var p = pt(hr * 30, R - 72);
       text(String(hr), { x: p.x, y: p.y + 17, 'font-size': 50, 'font-weight': 700, fill: INK }, svg);
     }
-    // binnenring 13-24: in de namiddag/avond blauw en vet, anders grijs
+    // binnenring 13-24: in de namiddag/avond in de kleur van de uurwijzer en vet, anders grijs
     if (state.ring24) {
       var pm = state.time >= 720;
       for (var hh = 1; hh <= 12; hh++) {
