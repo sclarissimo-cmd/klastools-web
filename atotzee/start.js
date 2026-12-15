@@ -2,9 +2,13 @@
 (function () {
   'use strict';
   var KEY = 'start.jaar';
-  var jaar = 0; // 0 = alle leerjaren
-  try { jaar = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) {}
-  if (jaar < 0 || jaar > 6) jaar = 0;
+  // null = alle leerjaren, 0 = kleuter, 1..6 = leerjaar. Bewaard als 'k' voor kleuter, '0' of leeg = alle.
+  var jaar = null;
+  try {
+    var bewaard = localStorage.getItem(KEY);
+    if (bewaard === 'k') jaar = 0;
+    else if (parseInt(bewaard, 10) >= 1 && parseInt(bewaard, 10) <= 6) jaar = parseInt(bewaard, 10);
+  } catch (e) {}
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -12,9 +16,10 @@
     if (text) n.appendChild(document.createTextNode(text));
     return n;
   }
-  function past(t) { return !jaar || (t.jaren[0] <= jaar && jaar <= t.jaren[1]); }
+  function past(t) { return jaar === null || (t.jaren[0] <= jaar && jaar <= t.jaren[1]); }
   function jarenTekst(j) {
-    if (j[0] === 1 && j[1] === 6) return '1e – 6e leerjaar';
+    if (j[0] === 0 && j[1] === 0) return 'kleuter';
+    if (j[0] === 0) return 'kleuter – ' + j[1] + 'e leerjaar';
     if (j[0] === j[1]) return j[0] + 'e leerjaar';
     return j[0] + 'e – ' + j[1] + 'e leerjaar';
   }
@@ -22,13 +27,15 @@
   function chips() {
     var box = document.getElementById('jaren');
     box.innerHTML = '';
-    for (var j = 0; j <= 6; j++) {
-      var b = el('button', 'chip' + (j === jaar ? ' on' : ''), j ? j + 'e' : 'Alle');
+    var keuzes = [null, 0, 1, 2, 3, 4, 5, 6];
+    for (var i = 0; i < keuzes.length; i++) {
+      var j = keuzes[i];
+      var b = el('button', 'chip' + (j === jaar ? ' on' : ''), j === null ? 'Alle' : j === 0 ? 'Kleuter' : j + 'e');
       b.setAttribute('aria-pressed', j === jaar ? 'true' : 'false');
       b.onclick = (function (v) {
         return function () {
           jaar = v;
-          try { localStorage.setItem(KEY, String(v)); } catch (e) {}
+          try { localStorage.setItem(KEY, v === null ? '0' : v === 0 ? 'k' : String(v)); } catch (e) {}
           chips();
           render();
         };
