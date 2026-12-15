@@ -305,28 +305,50 @@
     return MAXES[MAXES.length - 1];
   }
 
-  // inhoud van een schaal: gelijke dingen samen, met "3×"
-  function groepen(l) {
-    var out = [], idx = {}, i;
-    for (i = 0; i < l.length; i++) {
-      if (idx.hasOwnProperty(l[i])) out[idx[l[i]]].n++;
-      else { idx[l[i]] = out.length; out.push({ id: l[i], n: 1 }); }
-    }
+  // Inhoud van een schaal: elk ding apart (2 x 500 g = twee gewichtjes), gelijke dingen naast elkaar en de grootste
+  // onderaan. Past het niet naast elkaar, dan komt er een laag bovenop, zoals bij een echte weegschaal.
+  function volgorde(l) {
+    var eerst = {}, out = l.slice(0), i;
+    for (i = 0; i < l.length; i++) if (!eerst.hasOwnProperty(l[i])) eerst[l[i]] = i;
+    out.sort(function (a, b) { return DING[b].h - DING[a].h || eerst[a] - eerst[b]; });
     return out;
   }
+  var TUSSEN = 10;
+  function lagen(l, breed) {
+    var rijen = [], rij = [], w = 0, i;
+    for (i = 0; i < l.length; i++) {
+      var dw = DING[l[i]].w;
+      if (rij.length && w + TUSSEN + dw > breed) { rijen.push({ ids: rij, w: w }); rij = []; w = 0; }
+      w += (rij.length ? TUSSEN : 0) + dw;
+      rij.push(l[i]);
+    }
+    if (rij.length) rijen.push({ ids: rij, w: w });
+    return rijen;
+  }
   function tekenInhoud(parent, l, cx, baseY, maxW, maxH, p) {
-    var gr = groepen(l), tot = 0, mh = 1, i;
-    for (i = 0; i < gr.length; i++) { tot += DING[gr[i].id].w + (i ? 16 : 0); mh = Math.max(mh, DING[gr[i].id].h); }
-    var s = Math.min(1, maxW / Math.max(1, tot), maxH / mh), x = cx - tot * s / 2;
-    for (i = 0; i < gr.length; i++) {
-      var d = DING[gr[i].id], mx = x + d.w * s / 2;
-      tekenDing(parent, gr[i].id, mx, baseY, s, { 'data-role': 'item', 'data-p': p, 'data-id': gr[i].id, cursor: 'pointer' });
-      if (gr[i].n > 1) {
-        var bx = mx + d.w * s / 2 - 4, by = baseY - d.h * s - 4, r = Math.max(17, 22 * s);
-        el('circle', { cx: bx, cy: by, r: r, fill: '#1f5fbf', stroke: '#ffffff', 'stroke-width': 3, 'pointer-events': 'none' }, parent);
-        tekst(parent, bx, by + r * 0.38, gr[i].n + '×', r * 1.0, { 'font-weight': 700, fill: '#ffffff', 'pointer-events': 'none', 'class': 'aantal' });
+    if (!l.length) return;
+    var lijst = volgorde(l), s = 1, rijen, hoog, r, i;
+    for (var poging = 0; poging < 40; poging++) {
+      rijen = lagen(lijst, maxW / s);
+      hoog = 0;
+      for (r = 0; r < rijen.length; r++) {
+        var mh = 0;
+        for (i = 0; i < rijen[r].ids.length; i++) mh = Math.max(mh, DING[rijen[r].ids[i]].h);
+        rijen[r].h = mh;
+        hoog += mh;
       }
-      x += (d.w + 16) * s;
+      if (hoog * s <= maxH) break;
+      s *= 0.92;
+    }
+    var y = baseY;
+    for (r = 0; r < rijen.length; r++) {
+      var x = cx - rijen[r].w * s / 2;
+      for (i = 0; i < rijen[r].ids.length; i++) {
+        var id = rijen[r].ids[i], d = DING[id];
+        tekenDing(parent, id, x + d.w * s / 2, y, s, { 'data-role': 'item', 'data-p': p, 'data-id': id, cursor: 'pointer' });
+        x += (d.w + TUSSEN) * s;
+      }
+      y -= rijen[r].h * s;
     }
   }
 
