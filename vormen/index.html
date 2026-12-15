@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vormen</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../web.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><img src="icon.svg" alt=""> Vormen</div>
+    <span class="grow"></span>
+    <div class="seg" id="soortSeg">
+      <button data-soort="alle">Alle</button>
+      <button data-soort="vlak" title="Enkel de vlakke figuren">Vlakke figuren</button>
+      <button data-soort="ruimte" title="Enkel de ruimtefiguren">Ruimtefiguren</button>
+    </div>
+    <button class="btn small" id="btnKiezen" title="Zelf aanvinken welke figuren er staan">Kiezen…</button>
+    <button class="btn small toggle" id="btnNamen" title="De naam onder elke figuur tonen of verbergen">Namen</button>
+    <button class="btn small primary" id="btnOefenen" title="Een woord flitst: tik de juiste figuur aan">Oefenen</button>
+    <button class="icon-btn" id="btnTip" title="Didactische tip" aria-label="Didactische tip">?</button>
+  </header>
+
+  <div id="oefenbalk" class="oefenbalk hidden">
+    <button class="icon-btn spreek" id="btnSpreek" title="Het woord laten voorlezen" aria-label="Voorlezen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="currentColor"/><path d="M16 8.5 C18 10.5 18 13.5 16 15.5 M18.5 6 C22 9.5 22 14.5 18.5 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <span class="flitswoord" id="flitswoord">?</span>
+    <button class="btn" id="btnOpnieuw" title="Het woord nog eens tonen">Toon opnieuw</button>
+    <div class="seg" id="flitsSeg">
+      <button data-flits="1" title="Het woord verdwijnt na een paar seconden">flitsen</button>
+      <button data-flits="0" title="Het woord blijft staan (jongste kinderen)">blijft staan</button>
+    </div>
+    <span class="grow"></span>
+    <span class="score" id="score">0 juist</span>
+    <button class="btn" id="btnVolgende" title="Een ander woord">Volgende</button>
+    <button class="btn" id="btnStop" title="Stoppen met oefenen">Stoppen</button>
+  </div>
+
+  <main id="stage">
+    <div class="stage-in" id="stageIn">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </main>
+
+  <div id="overlayKiezen" class="overlay hidden">
+    <div class="dialog">
+      <h2>Welke figuren?</h2>
+      <div id="keuzelijst" class="keuzelijst"></div>
+      <div class="dialog-actions"><button class="btn primary" id="btnKiezenKlaar">Klaar</button></div>
+    </div>
+  </div>
+
+  <div id="overlayTip" class="overlay hidden">
+    <div class="dialog">
+      <h2>Tip: vormen</h2>
+      <p>Kies bovenaan <b>Alle</b>, enkel <b>Vlakke figuren</b> of enkel <b>Ruimtefiguren</b>, of vink zelf aan welke
+        figuren er staan met <b>Kiezen…</b>. Begin met weinig figuren en voeg er geleidelijk bij.</p>
+      <p><b>Oefenen</b>: er flitst een woord en de klas tikt de juiste figuur aan. Juist kleurt groen, fout kleurt
+        even rood. De namen onder de figuren verdwijnen zolang je oefent. Voor de jongste kinderen: kies
+        "blijft staan" en laat het woord voorlezen met het luidsprekertje.</p>
+      <p>Bij ruimtefiguren staan de verborgen ribben in stippellijn. Vraag: welke vlakke figuren zie je in een kubus,
+        in een piramide?</p>
+      <p class="hint">Voorlezen gebruikt de stem van de computer of browser; niet elke computer heeft een Nederlandse stem.</p>
+      <div class="dialog-actions"><button class="btn primary" id="btnTipClose">Sluiten</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="lib/tik.js"></script>
+<script src="app.js"></script>
+<script src="../web.js"></script>
+</body>
+</html>
