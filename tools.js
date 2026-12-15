@@ -10,7 +10,7 @@ var RUBRIEKEN = [
   { id: 'samen', naam: 'Leerlingen doen mee', uitleg: 'Iedereen antwoordt, met een eigen toestel of door handen te tellen.' },
   { id: 'getallen', naam: 'Rekenen – getallen', uitleg: 'Getallen en breuken zichtbaar maken.' },
   { id: 'meten', naam: 'Rekenen – meten en tijd', uitleg: 'Klok, geld en maten.' },
-  { id: 'meetkunde', naam: 'Rekenen – meetkunde', uitleg: 'Vlakke figuren en ruimtefiguren.' },
+  { id: 'meetkunde', naam: 'Rekenen – meetkunde', uitleg: 'Vormen, ruimtefiguren en plaatsbegrip.' },
   { id: 'taal', naam: 'Taal', uitleg: 'Woorden, letters en zinnen.' },
   { id: 'wero', naam: 'Wereldoriëntatie', uitleg: 'Kaarten en de wereld rondom.' }
 ];
@@ -46,6 +46,8 @@ var TOOLS = [
     tekst: 'Geldbordje met euromunten en -biljetten: leggen en tellen, een bedrag leggen met zo weinig mogelijk stukken, wisselgeld teruggeven.' },
   { map: 'vormen', naam: 'Vormen', rubriek: 'meetkunde', jaren: [1, 6],
     tekst: 'Vlakke figuren en ruimtefiguren met hun naam. Kies welke er staan en oefen: een woord flitst, tik de juiste figuur aan.' },
+  { map: 'plaatsbegrip', naam: 'Plaatsbegrip', rubriek: 'meetkunde', jaren: [1, 2],
+    tekst: 'Een mannetje en een kubus: voor, achter, naast, onder en boven. Oefen met een flitswoord dat ook voorgelezen kan worden.' },
   { map: 'letterbord', naam: 'Letterbord', rubriek: 'taal', jaren: [1, 2],
     tekst: 'Klanken en letters samen leggen tot woorden, hakken en plakken. Het woord eronder in Vlaams handschrift, drukletters of getypt.' },
   { map: 'kaartbelgie', naam: 'Kaart van België', rubriek: 'wero', jaren: [3, 6],
