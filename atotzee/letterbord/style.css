@@ -114,5 +114,8 @@ body {
 .kleur.on { box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #18212f; }
 .voorbeeld { font-family: "KT Druk", sans-serif; font-size: 40px; font-weight: 700; margin: 6px 0 4px; }
 
+.topbar #figuurSeg { margin-left: 8px; }
+.topbar #figuurSeg button { font-size: 15px; padding: 7px 11px; }
+
 /* variant atotzee: logo in de topbalk */
 .variant-logo { height: 44px; margin: -4px 12px -4px 0; }

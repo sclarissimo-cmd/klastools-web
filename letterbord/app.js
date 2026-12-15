@@ -3,6 +3,8 @@
  * (oo, ie, sch ... liggen samen op één kaartje). Hakken (uit elkaar) en plakken (aan elkaar).
  * Onder elk woord: het woord in Vlaams handschrift (Playwrite België Vlaams), drukletters met
  * schoolletter a en g (KT Druk = verkleinde Andika) of getypt. Alle lettertypes zitten in de widget.
+ * Sinds 0.2: letterrups en lettervis. De eerste klank zit in de kop, de middelste in de buik, de laatste in de
+ * staart, zodat de klas kan spreken van de voorste, middelste en achterste letter.
  */
 (function () {
   'use strict';
@@ -39,7 +41,8 @@
   // gehakt en verborgen ('0'/'1' per woordlijn), actief (nummer van de gekozen woordlijn),
   // onder ('geen'|'hand'|'druk'|'typ'), lijnen ('0'|'1', schrijflijnen bij handschrift),
   // hoofd ('0'|'1', hoofdletters in de letterkast), letters (klanken in de letterkast, komma's),
-  // kKlinker en kMede (kleur van klinkers en medeklinkers, #rrggbb).
+  // kKlinker en kMede (kleur van klinkers en medeklinkers, #rrggbb),
+  // figuur ('geen'|'rups'|'vis': de woorden in een letterrups of lettervis met kop, buik en staart; sinds 0.2).
   // Nooit hernoemen of een andere betekenis geven: oude lessen bewaren deze waarden.
   var HAS_SANKORE = !!(window.sankore && typeof sankore.preference === 'function');
   function prefGet(k, d) {
@@ -63,7 +66,7 @@
   function isColor(c) { return /^#[0-9a-f]{6}$/i.test(c); }
   function validTile(t) { return KLINKER.hasOwnProperty(t.toLowerCase()); }
 
-  var state = { lines: [], active: 0, under: 'hand', lijnen: false, caps: false, on: {}, kK: DEF_K, kM: DEF_M };
+  var state = { lines: [], active: 0, under: 'hand', lijnen: false, caps: false, on: {}, kK: DEF_K, kM: DEF_M, figuur: 'geen' };
   (function load() {
     var w = prefGet('woorden', ''), hak = prefGet('gehakt', ''), hide = prefGet('verborgen', '');
     var parts = w === '' ? [''] : w.split('|');
@@ -83,6 +86,8 @@
     var k = prefGet('kKlinker', DEF_K), m = prefGet('kMede', DEF_M);
     state.kK = isColor(k) ? k : DEF_K;
     state.kM = isColor(m) ? m : DEF_M;
+    var f = prefGet('figuur', 'geen');
+    state.figuur = f === 'rups' || f === 'vis' ? f : 'geen';
   })();
 
   function save() {
@@ -106,6 +111,7 @@
     prefSet('letters', on.join(','));
     prefSet('kKlinker', state.kK);
     prefSet('kMede', state.kM);
+    prefSet('figuur', state.figuur);
   }
 
   // ---------- Hulpjes ----------
@@ -131,6 +137,7 @@
     $('board').setAttribute('viewBox', '0 0 ' + W + ' 1000');
   }
   function tileW(t) { return 52 + 40 * t.length; }
+  var FIG_GAP = 56; // ruimte tussen kop, buik en staart
   var geo = []; // per woordlijn: { left, cw, top, h, s, x0, x1, xs: [x van elk kaartje], ws: [breedte] }
   // 1 of 2 woorden: onder elkaar over de volle breedte; 3 of 4: in twee kolommen (kaartjes blijven groot).
   function lineGeo(i) {
@@ -140,16 +147,20 @@
     var g = { left: 20 + col * cw, cw: cw, top: LINES_TOP + row * slotH, h: slotH, xs: [], ws: [] };
     g.x0 = g.left + 40;
     g.x1 = g.left + cw - 370;
-    var s = Math.min(1, slotH / 255), gap = line.hak ? 30 : 3, total = 0, j;
-    for (j = 0; j < line.t.length; j++) total += tileW(line.t[j]) + (j ? gap : 0);
+    var fig = state.figuur !== 'geen' && line.t.length > 0, n = line.t.length;
+    var s = Math.min(1, slotH / (fig ? 335 : 255)), gap = line.hak ? 30 : 3, total = 0, j;
+    // ruimte na kaartje j: in een rups of vis staan kop, buik en staart wat uit elkaar
+    var gapNa = function (j) { return fig && n >= 2 && (j === 0 || j === n - 2) ? FIG_GAP : gap; };
+    for (j = 0; j < n; j++) total += tileW(line.t[j]) + (j ? gapNa(j - 1) : 0);
+    if (fig) total += 90; // de kop en de staart steken buiten de kaartjes
     if (total * s > g.x1 - g.x0) s = (g.x1 - g.x0) / total;
     g.s = s;
-    g.y = g.top + Math.max(8, (slotH - 245 * s) / 2 - 20 * s);
-    var x = g.x0;
-    for (j = 0; j < line.t.length; j++) {
+    g.y = g.top + Math.max(8, (slotH - (fig ? 325 : 245) * s) / 2 - 20 * s) + (fig ? 80 * s : 0);
+    var x = g.x0 + (fig ? 40 * s : 0);
+    for (j = 0; j < n; j++) {
       g.xs.push(x);
       g.ws.push(tileW(line.t[j]) * s);
-      x += (tileW(line.t[j]) + gap) * s;
+      x += (tileW(line.t[j]) + gapNa(j)) * s;
     }
     return g;
   }
@@ -164,6 +175,72 @@
       'font-family': FONTS.druk, fill: colorOf(t) }, g);
     tx.textContent = t;
     return g;
+  }
+  // Letterrups of lettervis achter de kaartjes van een woord: kop = eerste klank, buik = de middelste, staart = de laatste.
+  function drawFiguur(svg, line, g) {
+    var n = line.t.length;
+    if (!n || state.figuur === 'geen') return;
+    var s = g.s, h = TILE_H * s, y = g.y, cy = y + h / 2, pad = 20 * s, j;
+    var gr = el('g', { 'pointer-events': 'none', 'class': 'figuur figuur-' + state.figuur }, svg);
+    var x0 = g.xs[0], w0 = g.ws[0], xl = g.xs[n - 1], wl = g.ws[n - 1];
+    var lijn = function (a, b, c, d, kl, w) { el('line', { x1: a, y1: b, x2: c, y2: d, stroke: kl, 'stroke-width': w, 'stroke-linecap': 'round' }, gr); };
+    if (state.figuur === 'rups') {
+      var groen = '#5aa548';
+      // van achter naar voor tekenen, zodat de kop vooraan ligt
+      for (j = n - 1; j >= 1; j--) {
+        var x = g.xs[j], w = g.ws[j], staart = j === n - 1;
+        lijn(x + w * 0.3, y + h + pad * 0.7, x + w * 0.22, y + h + pad * 1.7, groen, 5 * s);
+        lijn(x + w * 0.7, y + h + pad * 0.7, x + w * 0.78, y + h + pad * 1.7, groen, 5 * s);
+        if (staart) el('polygon', { points: [x + w + pad * 0.4, cy - h * 0.2, x + w + pad * 2.4, cy, x + w + pad * 0.4, cy + h * 0.2].join(' ').replace(/([\d.-]+) ([\d.-]+)/g, '$1,$2'),
+          fill: '#a6dc8f', stroke: groen, 'stroke-width': 4 * s, 'stroke-linejoin': 'round' }, gr);
+        el('rect', { x: x - pad, y: y - pad, width: w + 2 * pad, height: h + 2 * pad, rx: (h + 2 * pad) / 2, ry: (h + 2 * pad) / 2,
+          fill: staart ? '#a6dc8f' : '#c9ecb9', stroke: groen, 'stroke-width': 4 * s, 'class': staart ? 'deel-staart' : 'deel-buik' }, gr);
+      }
+      var hx = x0 + w0 / 2, rx = w0 / 2 + pad * 1.3, ry = h / 2 + pad * 1.3;
+      lijn(hx - rx * 0.3, cy - ry * 0.85, hx - rx * 0.55, cy - ry * 1.4, '#3d7d2e', 5 * s);
+      lijn(hx + rx * 0.3, cy - ry * 0.85, hx + rx * 0.55, cy - ry * 1.4, '#3d7d2e', 5 * s);
+      el('circle', { cx: hx - rx * 0.55, cy: cy - ry * 1.4, r: 8 * s, fill: '#e5484d' }, gr);
+      el('circle', { cx: hx + rx * 0.55, cy: cy - ry * 1.4, r: 8 * s, fill: '#e5484d' }, gr);
+      el('ellipse', { cx: hx, cy: cy, rx: rx, ry: ry, fill: '#7cc867', stroke: '#3d7d2e', 'stroke-width': 4 * s, 'class': 'deel-kop' }, gr);
+      for (j = -1; j <= 1; j += 2) {
+        el('circle', { cx: hx + j * rx * 0.32, cy: y - pad * 0.62, r: pad * 0.5, fill: '#ffffff', stroke: '#3d7d2e', 'stroke-width': 2 * s }, gr);
+        el('circle', { cx: hx + j * rx * 0.32 - pad * 0.12, cy: y - pad * 0.6, r: pad * 0.22, fill: '#18212f' }, gr);
+      }
+    } else {
+      var blauw = '#3b86c4', ryv = h / 2 + pad * 1.3;
+      var bodyL = x0 - pad * 1.9, bodyR = (n >= 3 ? g.xs[n - 2] + g.ws[n - 2] : x0 + w0) + pad * 1.3;
+      // staart: een vin rond de laatste klank
+      if (n >= 2) {
+        var tl = xl - pad * 0.9, tr = xl + wl + pad * 1.6;
+        el('path', { d: 'M' + (bodyR - pad) + ' ' + (cy - h * 0.3) + ' L' + tl + ' ' + (y - pad * 0.3) + ' L' + tr + ' ' + (y - pad * 1.7) +
+          ' Q' + (tr - pad * 1.4) + ' ' + cy + ' ' + tr + ' ' + (y + h + pad * 1.7) + ' L' + tl + ' ' + (y + h + pad * 0.3) +
+          ' L' + (bodyR - pad) + ' ' + (cy + h * 0.3) + ' Z', fill: '#5aa7e0', stroke: blauw, 'stroke-width': 4 * s, 'stroke-linejoin': 'round', 'class': 'deel-staart' }, gr);
+      }
+      // rugvin en lijf
+      var mx = (bodyL + bodyR) / 2;
+      el('path', { d: 'M' + (mx - (bodyR - bodyL) * 0.2) + ' ' + (cy - ryv * 0.9) + ' Q' + mx + ' ' + (cy - ryv * 1.55) + ' ' + (mx + (bodyR - bodyL) * 0.22) + ' ' + (cy - ryv * 0.85) + ' Z',
+        fill: '#5aa7e0', stroke: blauw, 'stroke-width': 4 * s }, gr);
+      el('ellipse', { cx: mx, cy: cy, rx: (bodyR - bodyL) / 2, ry: ryv, fill: '#a9d8f5', stroke: blauw, 'stroke-width': 4 * s, 'class': n >= 3 ? 'deel-buik' : '' }, gr);
+      // kop: kieuw, oog en mond
+      if (n >= 2) {
+        var kx = x0 + w0 + FIG_GAP * s / 2;
+        el('path', { d: 'M' + kx + ' ' + (cy - ryv * 0.78) + ' Q' + (kx + pad * 1.1) + ' ' + cy + ' ' + kx + ' ' + (cy + ryv * 0.78),
+          fill: 'none', stroke: blauw, 'stroke-width': 4 * s, 'class': 'deel-kop' }, gr);
+      }
+      el('circle', { cx: x0 + w0 * 0.25, cy: y - pad * 0.62, r: pad * 0.5, fill: '#ffffff', stroke: blauw, 'stroke-width': 2 * s }, gr);
+      el('circle', { cx: x0 + w0 * 0.25 - pad * 0.12, cy: y - pad * 0.6, r: pad * 0.22, fill: '#18212f' }, gr);
+      el('path', { d: 'M' + (bodyL + pad * 0.4) + ' ' + (cy + pad * 0.9) + ' q' + pad * 0.7 + ' ' + pad * 0.45 + ' ' + pad * 1.2 + ' ' + (-pad * 0.1),
+        fill: 'none', stroke: blauw, 'stroke-width': 3 * s, 'stroke-linecap': 'round' }, gr);
+    }
+    // de woordjes kop, buik en staart boven de delen
+    var ly = y - pad * 1.3 - 42 * s, fs = 30 * s, woord = function (t, x) {
+      var tt = el('text', { x: x, y: ly, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, 'font-family': 'Segoe UI, Arial, sans-serif',
+        fill: '#5c677d', 'class': 'deelnaam' }, gr);
+      tt.textContent = t;
+    };
+    woord('kop', x0 + w0 / 2);
+    if (n >= 3) woord('buik', (g.xs[1] + g.xs[n - 2] + g.ws[n - 2]) / 2);
+    if (n >= 2) woord('staart', xl + wl / 2);
   }
   function button(parent, x, y, w, h, label, act, li, on) {
     var g = el('g', { 'data-role': 'btn', 'data-act': act, 'data-l': li, cursor: 'pointer' }, parent);
@@ -191,6 +268,7 @@
         el('text', { x: g.x0 + 10, y: g.y + 70 * g.s, 'font-size': 30, fill: '#98a2b3', 'font-family': 'Segoe UI, Arial, sans-serif',
           'pointer-events': 'none' }, svg).textContent = 'Tik op letters of sleep ze hierheen';
       }
+      drawFiguur(svg, line, g);
       for (j = 0; j < line.t.length; j++) {
         drawTile(svg, line.t[j], g.xs[j], g.y, g.s, { 'data-role': 'tile', 'data-l': i, 'data-i': j, cursor: 'pointer' });
       }
@@ -271,6 +349,8 @@
     $('btnLines').className = 'btn' + (state.lijnen ? ' on' : '');
     $('btnLines').style.display = state.under === 'hand' ? '' : 'none';
     $('btnCaps').className = 'btn small' + (state.caps ? ' on' : '');
+    var fb = $('figuurSeg').getElementsByTagName('button');
+    for (var f = 0; f < fb.length; f++) fb[f].className = fb[f].getAttribute('data-figuur') === state.figuur ? 'on' : '';
     $('btnAdd').disabled = state.lines.length >= MAX_LINES;
     $('btnDel').disabled = state.lines.length <= 1;
   }
@@ -497,6 +577,10 @@
       if (v) { state.under = v; saveSettings(); render(); }
     }, false);
     on('btnLines', function () { state.lijnen = !state.lijnen; saveSettings(); render(); });
+    $('figuurSeg').addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-figuur');
+      if (v) { state.figuur = v; saveSettings(); render(); }
+    }, false);
     on('btnCaps', function () { state.caps = !state.caps; saveSettings(); render(); });
     on('btnLetters', function () { buildLetters(); show('overlayLetters', true); });
     on('btnLettersClose', function () { show('overlayLetters', false); });
