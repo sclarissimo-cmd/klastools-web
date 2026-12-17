@@ -108,6 +108,3 @@ body {
   border: 2px solid #b8c1d1; margin-right: 7px; vertical-align: -1px; }
 .topbar .btn.toggle.on { background: #e8eef7; border-color: #9db5d8; color: #2b387c; font-weight: 600; }
 .topbar .btn.toggle.on:before { background: #2b387c; border-color: #2b387c; }
-
-/* variant atotzee: logo in de topbalk */
-.variant-logo { height: 44px; margin: -4px 12px -4px 0; }

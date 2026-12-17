@@ -144,6 +144,3 @@ body {
   cursor: pointer; box-shadow: 0 4px 14px rgba(24, 33, 47, .25);
 }
 #inH { text-align: right; }
-
-/* variant atotzee: logo in de topbalk */
-.variant-logo { height: 44px; margin: -4px 12px -4px 0; }

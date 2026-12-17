@@ -140,6 +140,3 @@ body {
 .rij > * { margin-right: 6px; }
 button.link { border: 0; background: none; color: var(--brand); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
 .privacy { background: #eef4ff; border-radius: 10px; padding: 8px 12px; color: #33415c; }
-
-/* variant atotzee: logo in de topbalk */
-.variant-logo { height: 44px; margin: -4px 12px -4px 0; }

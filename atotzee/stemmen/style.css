@@ -197,6 +197,3 @@ main { flex: 1; min-height: 0; display: flex; }
 .dialog-actions .btn { margin-left: 8px; }
 .code-row { display: flex; align-items: center; }
 .code-chip { font-size: 24px; font-weight: 800; letter-spacing: 3px; padding: 6px 14px; margin-right: 10px; background: var(--bg); border-radius: 10px; }
-
-/* variant atotzee: logo in de topbalk */
-.variant-logo { height: 44px; margin: -4px 12px -4px 0; }

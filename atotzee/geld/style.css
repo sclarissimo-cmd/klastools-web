@@ -111,6 +111,3 @@ body {
 .msg.ok { background: #1f8a55; }
 .msg.bad { background: #d2373c; }
 .msg.info { background: #2b387c; }
-
-/* variant atotzee: logo in de topbalk */
-.variant-logo { height: 44px; margin: -4px 12px -4px 0; }

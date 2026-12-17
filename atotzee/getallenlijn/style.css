@@ -106,6 +106,3 @@ body {
 .controls .seg { margin-right: 8px; }
 .controls .seg button { font-size: 15px; padding: 8px 12px; }
 .controls .show-label { margin-right: 6px; }
-
-/* variant atotzee: logo in de topbalk */
-.variant-logo { height: 44px; margin: -4px 12px -4px 0; }

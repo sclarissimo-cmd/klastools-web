@@ -11,14 +11,23 @@
   // plaats 0 = E, 1 = T, 2 = H, 3 = D
   var LETTER = ['E', 'T', 'H', 'D'];
   var NAAM = ['eenheden', 'tientallen', 'honderdtallen', 'duizendtallen'];
-  // E geel, T groen, H blauw, D rood (sinds 0.2, vraag van leerkrachten; 0.1 had T rood, H groen, D blauw)
-  var KLEUR = ['#ffd43b', '#5fc95f', '#4b8ff0', '#f25555'];
-  var RAND = ['#d9a400', '#2f9a3a', '#2463c4', '#c42d2d'];
+  // Kleurensets (sinds 0.3 te kiezen). MAB: zoals het MAB-materiaal, E geel, T groen, H blauw, D rood (standaard sinds
+  // 0.2). Atotzee: eigen kleuren van scholengroep Atotzee, E geel, T rood, H groen, D blauw (= de kleuren van 0.1).
+  var KLEURSETS = {
+    mab: { k: ['#ffd43b', '#5fc95f', '#4b8ff0', '#f25555'], r: ['#d9a400', '#2f9a3a', '#2463c4', '#c42d2d'] },
+    atotzee: { k: ['#ffd43b', '#f25555', '#5fc95f', '#4b8ff0'], r: ['#d9a400', '#c42d2d', '#2f9a3a', '#2463c4'] }
+  };
+  // Een variant (bv. Klastools voor Atotzee) kan een andere standaard meegeven in variant.js:
+  // window.KLASTOOLS_STANDAARD = { kleuren: 'atotzee' }. Een keuze in de les zelf gaat altijd voor.
+  var STD = window.KLASTOOLS_STANDAARD || {};
+  var STD_KLEUREN = KLEURSETS.hasOwnProperty(STD.kleuren) ? STD.kleuren : 'mab';
+  var KLEUR = KLEURSETS.mab.k, RAND = KLEURSETS.mab.r;
+  function zetKleuren(n) { KLEUR = KLEURSETS[n].k; RAND = KLEURSETS[n].r; }
   var INK = '#18212f';
 
   // ---------- Voorkeuren (OpenBoard bewaart ze per widget in het document) ----------
   // Sleutels: tot ('100'|'1000'|'10000'), getal (het getal om te leggen), toon ('1'|'0': getal bovenaan),
-  // magneet ('1'|'0': vastklikken), letters ('1'|'0': D H T E boven de kaarten),
+  // magneet ('1'|'0': vastklikken), letters ('1'|'0': D H T E boven de kaarten), kleuren ('mab'|'atotzee', sinds 0.3),
   // stapels (JSON-lijst [{x: rechterrand, y: bovenkant, c: [kaartwaarden]}], in bordeenheden).
   // Nooit hernoemen of een andere betekenis geven: oude lessen bewaren deze waarden.
   var HAS_SANKORE = !!(window.sankore && typeof sankore.preference === 'function');
@@ -52,7 +61,7 @@
   }
   function maxGetal() { return pow(state.k - 1) * 10 - 1; }
 
-  var state = { k: 4, getal: 9845, toon: true, magneet: true, letters: true, stapels: [] };
+  var state = { k: 4, getal: 9845, toon: true, magneet: true, letters: true, kleuren: 'mab', stapels: [] };
   (function load() {
     var t = prefGet('tot', '10000');
     state.k = t === '100' ? 2 : t === '1000' ? 3 : 4;
@@ -61,6 +70,9 @@
     state.toon = prefGet('toon', '1') !== '0';
     state.magneet = prefGet('magneet', '1') !== '0';
     state.letters = prefGet('letters', '1') !== '0';
+    var kl = prefGet('kleuren', STD_KLEUREN);
+    state.kleuren = KLEURSETS.hasOwnProperty(kl) ? kl : STD_KLEUREN;
+    zetKleuren(state.kleuren);
     var s = [];
     try { s = JSON.parse(prefGet('stapels', '[]')); } catch (e) { s = []; }
     if (!(s instanceof Array)) s = [];
@@ -186,6 +198,8 @@
     $('btnToon').className = 'btn small toggle' + (state.toon ? ' on' : '');
     $('btnMagneet').className = 'btn small toggle' + (state.magneet ? ' on' : '');
     $('btnLetters').className = 'btn small toggle' + (state.letters ? ' on' : '');
+    var kb = $('kleurSeg').getElementsByTagName('button');
+    for (i = 0; i < kb.length; i++) kb[i].className = kb[i].getAttribute('data-kleuren') === state.kleuren ? 'on' : '';
   }
 
   // ---------- Stapels aanpassen ----------
@@ -437,6 +451,14 @@
     on('btnToon', function () { state.toon = !state.toon; prefSet('toon', state.toon ? '1' : '0'); render(); });
     on('btnMagneet', function () { state.magneet = !state.magneet; prefSet('magneet', state.magneet ? '1' : '0'); render(); });
     on('btnLetters', function () { state.letters = !state.letters; prefSet('letters', state.letters ? '1' : '0'); change(); });
+    $('kleurSeg').addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-kleuren');
+      if (!v || !KLEURSETS.hasOwnProperty(v)) return;
+      state.kleuren = v;
+      zetKleuren(v);
+      prefSet('kleuren', v);
+      render();
+    }, false);
     on('btnRandom', function () {
       var n = willekeurig(), t = 0;
       while (n === state.getal && t++ < 10) n = willekeurig();

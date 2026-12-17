@@ -11,7 +11,6 @@
 <div id="app">
   <header class="topbar">
     <div class="brand"><img src="icon.svg" alt=""> Getalkaarten</div>
-    <img class="variant-logo" src="variant-logo.png" alt="">
     <span class="grow"></span>
     <div class="seg" id="totSeg">
       <button data-k="2">tot 100</button>
@@ -21,6 +20,10 @@
     <button class="btn small" id="btnToon" title="Het getal bovenaan tonen of verbergen">Getal</button>
     <button class="btn small" id="btnMagneet" title="Aan: kaarten die je op elkaar legt, klikken vast tot één getal. Uit: vrij slepen.">Vastklikken</button>
     <button class="btn small" id="btnLetters" title="D H T E boven de kaarten">D H T E</button>
+    <div class="seg" id="kleurSeg" title="Kleuren van de kaarten">
+      <button data-kleuren="mab" title="Kleuren van het MAB-materiaal: E geel, T groen, H blauw, D rood">MAB</button>
+      <button data-kleuren="atotzee" title="Kleuren van Atotzee: E geel, T rood, H groen, D blauw">Atotzee</button>
+    </div>
     <button class="icon-btn" id="btnTip" title="Didactische tip" aria-label="Didactische tip">?</button>
   </header>
 
@@ -70,6 +73,7 @@
 </div>
 
 <script src="lib/tik.js"></script>
+<script src="variant.js"></script>
 <script src="app.js"></script>
 <script src="../web.js"></script>
 </body>
